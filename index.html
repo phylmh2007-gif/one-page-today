@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘, 한 쪽</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --bg: #f4f4f6;
+    --panel: #ffffff;
+    --line: #e4e4e8;
+    --ink: #111214;
+    --muted: #6b6c72;
+    --accent: #111214;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 16px 18px calc(28px + env(safe-area-inset-bottom));
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .brand {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .tabs { display: flex; gap: 6px; }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 38px;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .section { margin-bottom: 15px; }
+  .label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .label small { font-weight: 500; opacity: 0.85; }
+
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .theme-btn {
+    border-radius: 14px;
+    padding: 9px 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 2px solid rgba(255,255,255,0.6);
+    cursor: pointer;
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform .1s, border-color .15s;
+  }
+  .theme-btn:active { transform: scale(0.96); }
+  .theme-btn.selected { border-color: #111214; box-shadow: 0 6px 14px rgba(0,0,0,0.16); }
+
+  .t-aqua    { background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 50%, #0ea5e9 100%); color: #082f36; }
+  .t-lumi    { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #1e1b4b 100%); color: #f8fafc; }
+  .t-aurora  { background: linear-gradient(135deg, #d8b4fe 0%, #fbcfe8 52%, #bae6fd 100%); color: #1e1b2e; }
+  .t-sunset  { background: linear-gradient(135deg, #fdba74 0%, #fb7185 58%, #f43f5e 100%); color: #fff8f6; }
+  .t-poppink { background: linear-gradient(135deg, #f9a8d4 0%, #f472b6 50%, #e7c6b9 100%); color: #2d1220; }
+  .t-lime    { background: linear-gradient(135deg, #d9f99d 0%, #a3e635 55%, #4d7c0f 100%); color: #162407; }
+  .t-chili   { background: linear-gradient(135deg, #b91c1c 0%, #881337 55%, #450a0a 100%); color: #fff1f2; }
+  .t-teal    { background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #042f2e 100%); color: #ecfdf5; }
+
+  .row-2 { display: flex; gap: 8px; }
+  input[type="text"], textarea {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: var(--ink);
+    font-family: inherit;
+    outline: none;
+  }
+  input[type="text"]:focus, textarea:focus { border-color: #111214; }
+  .ch-input { width: 96px !important; text-align: center; font-weight: 700; flex: none; }
+  .ti-input { font-weight: 700; }
+  textarea { min-height: 104px; line-height: 1.6; resize: vertical; }
+
+  .photo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 14px;
+    min-height: 48px;
+  }
+  .photo-pick {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .photo-pick input { display: none; }
+  .photo-opts { display: flex; gap: 6px; align-items: center; }
+  .chip-toggle {
+    border: 1px solid var(--line);
+    background: #f5f5f7;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .chip-toggle.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .preset-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 2px 4px;
+    margin-top: 6px;
+    min-width: 0;
+    scrollbar-width: none;
+  }
+  .preset-strip::-webkit-scrollbar { display: none; }
+  .preset-btn {
+    flex: none;
+    width: 78px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: var(--panel);
+    padding: 3px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: transform .1s, border-color .15s;
+  }
+  .preset-btn:active { transform: scale(0.96); }
+  .preset-btn.selected { border-color: #111214; }
+  .preset-btn img {
+    width: 100%;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+  }
+  .preset-btn span {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    padding-bottom: 2px;
+  }
+  .preset-btn.selected span { color: var(--ink); }
+
+  .magic-row {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+  }
+  .magic-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    background: #111214;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 12px;
+    min-height: 44px;
+  }
+  .magic-btn:active { opacity: 0.85; }
+  .voice-btn {
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 30px;
+  }
+  .voice-btn.listening {
+    background: #dc2626;
+    color: #fff;
+    border-color: #dc2626;
+  }
+  .voice-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .bgm-bar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bgm-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    min-width: 0;
+    scrollbar-width: none;
+  }
+  .bgm-chips::-webkit-scrollbar { display: none; }
+  .bgm-chip {
+    flex: none;
+    border: 1px solid var(--line);
+    background: #f5f5f7;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .bgm-chip.playing {
+    background: #111214;
+    color: #fff;
+    border-color: #111214;
+  }
+  .bgm-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .bgm-dl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ececf0;
+  }
+  .bgm-pick {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #f5f5f7;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    flex: none;
+  }
+  .bgm-pick input { display: none; }
+
+  /* 2026-2027 Trend Poster & Glass Card */
+  .preview-wrap {
+    margin: 18px 0 14px;
+    display: flex;
+    justify-content: center;
+  }
+  .book-page {
+    width: 100%;
+    max-width: 390px;
+    min-height: 500px;
+    border-radius: 26px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 22px 48px rgba(17, 18, 20, 0.18);
+    transition: background .25s;
+  }
+  .book-page.aqua {
+    background:
+      radial-gradient(circle at 18% 12%, #99f6e4 0%, transparent 52%),
+      radial-gradient(circle at 86% 24%, #38bdf8 0%, transparent 50%),
+      radial-gradient(circle at 45% 92%, #2dd4bf 0%, transparent 55%),
+      #0f766e;
+  }
+  .book-page.lumi {
+    background:
+      radial-gradient(circle at 82% 14%, #60a5fa 0%, transparent 48%),
+      radial-gradient(circle at 15% 85%, #4338ca 0%, transparent 55%),
+      linear-gradient(155deg, #1d4ed8 0%, #1e1b4b 100%);
+  }
+  .book-page.aurora {
+    background:
+      radial-gradient(circle at 14% 16%, #c4b5fd 0%, transparent 52%),
+      radial-gradient(circle at 85% 22%, #fbcfe8 0%, transparent 50%),
+      radial-gradient(circle at 45% 88%, #7dd3fc 0%, transparent 54%),
+      #ede9fe;
+  }
+  .book-page.sunset {
+    background:
+      radial-gradient(circle at 85% 12%, #fde047 0%, transparent 45%),
+      radial-gradient(circle at 20% 45%, #fb923c 0%, transparent 55%),
+      linear-gradient(160deg, #f43f5e 0%, #be123c 100%);
+  }
+  .book-page.poppink {
+    background:
+      radial-gradient(circle at 20% 15%, #fbcfe8 0%, transparent 52%),
+      radial-gradient(circle at 82% 80%, #e7c6b9 0%, transparent 55%),
+      linear-gradient(150deg, #f472b6 0%, #db2777 100%);
+  }
+  .book-page.lime {
+    background:
+      radial-gradient(circle at 15% 18%, #ecfccb 0%, transparent 50%),
+      radial-gradient(circle at 85% 78%, #84cc16 0%, transparent 55%),
+      linear-gradient(155deg, #bef264 0%, #3f6212 100%);
+  }
+  .book-page.chili {
+    background:
+      radial-gradient(circle at 82% 16%, #ef4444 0%, transparent 48%),
+      radial-gradient(circle at 18% 85%, #881337 0%, transparent 55%),
+      linear-gradient(155deg, #991b1b 0%, #2a060b 100%);
+  }
+  .book-page.teal {
+    background:
+      radial-gradient(circle at 82% 15%, #2dd4bf 0%, transparent 45%),
+      radial-gradient(circle at 18% 85%, #0f766e 0%, transparent 55%),
+      linear-gradient(155deg, #115e59 0%, #042f2e 100%);
+  }
+
+  .poster-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 4px 14px;
+    color: rgba(255,255,255,0.95);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.16);
+  }
+  .book-page.aurora .poster-top,
+  .book-page.lime .poster-top {
+    color: rgba(17, 18, 24, 0.85);
+    text-shadow: none;
+  }
+  .color-chip {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.24);
+    backdrop-filter: blur(8px);
+  }
+  .book-page.aurora .color-chip,
+  .book-page.lime .color-chip {
+    background: rgba(255,255,255,0.58);
+  }
+  .poster-date {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .glass-card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 20px;
+    padding: 22px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    color: #111214;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  }
+
+  .bp-ch {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #52525b;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .bp-title {
+    margin-top: 6px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.03em;
+    word-break: keep-all;
+  }
+  .bp-photo-box {
+    margin-top: 16px;
+    border-radius: 14px;
+    overflow: hidden;
+    max-height: 185px;
+    display: none;
+  }
+  .bp-photo-box img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+  .bp-photo-box.mono img { filter: grayscale(100%) contrast(1.06); }
+  .bp-text {
+    margin-top: 16px;
+    font-family: Hahmlet, serif;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #27272a;
+    white-space: pre-wrap;
+    word-break: keep-all;
+  }
+  .bp-foot {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(17, 18, 20, 0.1);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #52525b;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .btn {
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 48px;
+  }
+  .btn-primary { background: #111214; color: #fff; }
+  .btn-secondary { background: #e4e4e8; color: #111214; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    background: rgba(17, 18, 20, 0.92);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    z-index: 20;
+  }
+  .toast.show { opacity: 1; }
+
+  .shelf-list { display: flex; flex-direction: column; gap: 10px; }
+  .shelf-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .spine { width: 10px; height: 40px; border-radius: 999px; flex: none; }
+  .shelf-meta { flex: 1; min-width: 0; }
+  .shelf-meta strong { display: block; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shelf-meta span { font-size: 12px; color: var(--muted); }
+  .shelf-pg { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .empty { text-align: center; padding: 48px 16px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">오늘, 한 쪽</div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabWrite" onclick="switchTab('write')">한 쪽 적기</button>
+      <button class="tab-btn" id="tabShelf" onclick="switchTab('shelf')">내 서재 (<span id="shelfCount">0</span>)</button>
+    </div>
+  </div>
+
+  <div id="viewWrite">
+    <div class="section">
+      <div class="label">
+        <span>2026·2027 트렌드 컬러</span>
+        <small>Pantone · WGSN · Vogue</small>
+      </div>
+      <div class="themes">
+        <button class="theme-btn t-aqua selected" data-theme="aqua" onclick="setTheme('aqua')"><span>🌊</span><span>아쿠아</span></button>
+        <button class="theme-btn t-lumi" data-theme="lumi" onclick="setTheme('lumi')"><span>💙</span><span>루미너스</span></button>
+        <button class="theme-btn t-aurora" data-theme="aurora" onclick="setTheme('aurora')"><span>🫧</span><span>오로라</span></button>
+        <button class="theme-btn t-sunset" data-theme="sunset" onclick="setTheme('sunset')"><span>🌅</span><span>선셋코럴</span></button>
+        <button class="theme-btn t-poppink" data-theme="poppink" onclick="setTheme('poppink')"><span>🌸</span><span>팝핑크</span></button>
+        <button class="theme-btn t-lime" data-theme="lime" onclick="setTheme('lime')"><span>🍏</span><span>샤르트뢰즈</span></button>
+        <button class="theme-btn t-chili" data-theme="chili" onclick="setTheme('chili')"><span>🍒</span><span>칠리레드</span></button>
+        <button class="theme-btn t-teal" data-theme="teal" onclick="setTheme('teal')"><span>🦚</span><span>딥틸</span></button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">태그 · 제목 · 서명</div>
+      <div class="row-2" style="margin-bottom:8px;">
+        <input type="text" id="inCh" class="ch-input" value="DAY 01" oninput="renderPreview(true)">
+        <input type="text" id="inTitle" class="ti-input" value="퇴근길 1+1" placeholder="오늘의 제목" oninput="renderPreview(true)">
+      </div>
+      <input type="text" id="inAuthor" value="나의 하루" placeholder="하단에 들어갈 서명 (예: 홍길동 · 오늘, 한 쪽)" oninput="renderPreview(true)">
+    </div>
+
+    <div class="section">
+      <div class="label">
+        <span>오늘 스쳐 간 생각 (2~4줄)</span>
+        <button type="button" class="voice-btn" id="btnVoice" onclick="toggleVoice()">🎤 말로 쓰기</button>
+      </div>
+      <textarea id="inBody" placeholder="길게 쓰지 않아도 괜찮아요. 오늘 마음에 남은 장면 한두 줄이면 충분해요." oninput="renderPreview(true)">버스 정류장 앞에서 잠깐 멈췄다.
+별일 없는 월요일인데, 편의점 불빛이 유난히 따뜻해 보여서 아이스크림을 두 개 집었다.</textarea>
+      <div class="voice-hint">브라우저에서 마이크가 안 열리면 키보드의 마이크(🎤) 버튼을 눌러 말씀하셔도 돼요.</div>
+    </div>
+
+    <div class="section">
+      <div class="label">
+        <span>사진 한 컷 얹기 (선택)</span>
+        <small>직접 올리거나 아래 분위기 사진 고르기</small>
+      </div>
+      <div class="photo-bar">
+        <label class="photo-pick">
+          <span>📷 내 사진 올리기</span>
+          <input type="file" id="inPhoto" accept="image/*" onchange="onPickPhoto(event)">
+        </label>
+        <div class="photo-opts">
+          <button class="chip-toggle" id="btnMono" onclick="toggleMono()">흑백 톤</button>
+          <button class="chip-toggle" id="btnClearPhoto" style="display:none" onclick="clearPhoto()">빼기</button>
+        </div>
+      </div>
+      <div class="preset-strip" id="presetStrip">
+        <button class="preset-btn" data-src="presets/rain-window.jpg" onclick="selectPreset('presets/rain-window.jpg')">
+          <img src="presets/rain-window.jpg" alt="비 오는 밤"><span>비 오는 밤</span>
+        </button>
+        <button class="preset-btn" data-src="presets/morning-coffee.jpg" onclick="selectPreset('presets/morning-coffee.jpg')">
+          <img src="presets/morning-coffee.jpg" alt="아침 커피"><span>아침 커피</span>
+        </button>
+        <button class="preset-btn" data-src="presets/sunset-sea.jpg" onclick="selectPreset('presets/sunset-sea.jpg')">
+          <img src="presets/sunset-sea.jpg" alt="노을 바다"><span>노을 바다</span>
+        </button>
+        <button class="preset-btn" data-src="presets/book-desk.jpg" onclick="selectPreset('presets/book-desk.jpg')">
+          <img src="presets/book-desk.jpg" alt="밤의 책상"><span>밤의 책상</span>
+        </button>
+        <button class="preset-btn" data-src="presets/walk-alley.jpg" onclick="selectPreset('presets/walk-alley.jpg')">
+          <img src="presets/walk-alley.jpg" alt="오후 골목"><span>오후 골목</span>
+        </button>
+        <button class="preset-btn" data-src="presets/night-moon.jpg" onclick="selectPreset('presets/night-moon.jpg')">
+          <img src="presets/night-moon.jpg" alt="달빛 밤"><span>달빛 밤</span>
+        </button>
+        <button class="preset-btn" data-src="presets/snow-street.jpg" onclick="selectPreset('presets/snow-street.jpg')">
+          <img src="presets/snow-street.jpg" alt="눈 오는 밤"><span>눈 오는 밤</span>
+        </button>
+        <button class="preset-btn" data-src="presets/forest-path.jpg" onclick="selectPreset('presets/forest-path.jpg')">
+          <img src="presets/forest-path.jpg" alt="초록 숲길"><span>초록 숲길</span>
+        </button>
+        <button class="preset-btn" data-src="presets/train-window.jpg" onclick="selectPreset('presets/train-window.jpg')">
+          <img src="presets/train-window.jpg" alt="기차 창밖"><span>기차 창밖</span>
+        </button>
+        <button class="preset-btn" data-src="presets/cafe-window.jpg" onclick="selectPreset('presets/cafe-window.jpg')">
+          <img src="presets/cafe-window.jpg" alt="카페 창가"><span>카페 창가</span>
+        </button>
+        <button class="preset-btn" data-src="presets/cat-nap.jpg" onclick="selectPreset('presets/cat-nap.jpg')">
+          <img src="presets/cat-nap.jpg" alt="낮잠 고양이"><span>낮잠 고양이</span>
+        </button>
+        <button class="preset-btn" data-src="presets/flower-vase.jpg" onclick="selectPreset('presets/flower-vase.jpg')">
+          <img src="presets/flower-vase.jpg" alt="꽃 한 송이"><span>꽃 한 송이</span>
+        </button>
+        <button class="preset-btn" data-src="presets/convenience-night.jpg" onclick="selectPreset('presets/convenience-night.jpg')">
+          <img src="presets/convenience-night.jpg" alt="밤 편의점"><span>밤 편의점</span>
+        </button>
+        <button class="preset-btn" data-src="presets/cherry-blossom.jpg" onclick="selectPreset('presets/cherry-blossom.jpg')">
+          <img src="presets/cherry-blossom.jpg" alt="봄 벚꽃길"><span>봄 벚꽃길</span>
+        </button>
+        <button class="preset-btn" data-src="presets/autumn-leaves.jpg" onclick="selectPreset('presets/autumn-leaves.jpg')">
+          <img src="presets/autumn-leaves.jpg" alt="가을 단풍"><span>가을 단풍</span>
+        </button>
+        <button class="preset-btn" data-src="presets/city-rooftop.jpg" onclick="selectPreset('presets/city-rooftop.jpg')">
+          <img src="presets/city-rooftop.jpg" alt="도시 옥상"><span>도시 옥상</span>
+        </button>
+        <button class="preset-btn" data-src="presets/vinyl-record.jpg" onclick="selectPreset('presets/vinyl-record.jpg')">
+          <img src="presets/vinyl-record.jpg" alt="턴테이블"><span>턴테이블</span>
+        </button>
+        <button class="preset-btn" data-src="presets/bakery-bread.jpg" onclick="selectPreset('presets/bakery-bread.jpg')">
+          <img src="presets/bakery-bread.jpg" alt="갓 구운 빵"><span>갓 구운 빵</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">
+        <span>분위기 배경음악 (1분 연주곡)</span>
+        <small>SNS 릴스·스토리용 저장 가능</small>
+      </div>
+      <div class="bgm-bar">
+        <div class="bgm-chips">
+          <label class="bgm-pick">
+            <span>🎵 내 음악 올리기</span>
+            <input type="file" id="inAudio" accept="audio/*" onchange="onPickAudio(event)">
+          </label>
+          <button class="bgm-chip" data-audio="audio/rain-lofi.mp3" data-name="비오는밤_로파이.mp3" onclick="toggleAudio(this)">🌧️ 비 오는 밤 로파이</button>
+          <button class="bgm-chip" data-audio="audio/warm-morning.mp3" data-name="따뜻한아침_어쿠스틱.mp3" onclick="toggleAudio(this)">☀️ 따뜻한 아침 어쿠스틱</button>
+          <button class="bgm-chip" data-audio="audio/night-piano.mp3" data-name="고요한밤_피아노.mp3" onclick="toggleAudio(this)">🌙 고요한 밤 피아노</button>
+        </div>
+        <div class="bgm-sub">
+          <span id="bgmStatus">곡을 고르거나 내 폰 음악을 얹어 보세요</span>
+          <button id="bgmDownload" class="bgm-dl" type="button" onclick="downloadBgm()" style="display:none;border:0;cursor:pointer;">⬇️ 이 곡 저장</button>
+        </div>
+      </div>
+      <audio id="bgmPlayer" loop></audio>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="book-page aqua" id="bookPage">
+        <div class="poster-top">
+          <span class="color-chip" id="pvChip">PANTONE 2027 · AQUA SPLASH</span>
+          <span class="poster-date" id="pvDate">2026. 12. 21</span>
+        </div>
+        <div class="glass-card">
+          <div class="bp-ch" id="pvCh">DAY 01</div>
+          <div class="bp-title" id="pvTitle">퇴근길 1+1</div>
+          <div class="bp-photo-box" id="pvPhotoBox"><img id="pvPhoto" alt=""></div>
+          <div class="bp-text" id="pvBody"></div>
+          <div class="bp-foot">
+            <span id="pvAuthor">나의 하루 · 오늘, 한 쪽</span>
+            <span id="pvPageNum">p.01</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="downloadImage()">🖼️ 이미지 저장</button>
+      <button class="btn btn-secondary" onclick="saveToShelf()">📚 내 서재에 꽂기</button>
+    </div>
+  </div>
+
+  <div id="viewShelf" style="display:none">
+    <div class="shelf-list" id="shelfList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "one_page_today_items_v1";
+const DRAFT_KEY = "one_page_today_draft_v1";
+const THEME_META = {
+  aqua:    { name: "아쿠아 스플래시", chip: "PANTONE 2027 · AQUA SPLASH", spine: "#2dd4bf", lightTop: false },
+  lumi:    { name: "루미너스 블루",   chip: "WGSN 2027 · LUMINOUS BLUE",  spine: "#2563eb", lightTop: false },
+  aurora:  { name: "오로라 라벤더",   chip: "SS27 · AURORA LAVENDER",     spine: "#c4b5fd", lightTop: true },
+  sunset:  { name: "선셋 코럴",       chip: "SS27 · LANGOUSTINO CORAL",   spine: "#fb7185", lightTop: false },
+  poppink: { name: "팝 핑크 클레이",  chip: "WGSN SS27 · POP PINK",       spine: "#f472b6", lightTop: false },
+  lime:    { name: "샤르트뢰즈 라임", chip: "VOGUE 27 · CHARTREUSE",      spine: "#a3e635", lightTop: true },
+  chili:   { name: "칠리 딥레드",     chip: "VOGUE 27 · CHILI PEPPER",    spine: "#b91c1c", lightTop: false },
+  teal:    { name: "딥 틸",           chip: "WGSN · TRANSFORMATIVE TEAL", spine: "#0f766e", lightTop: false }
+};
+
+let currentTheme = "aqua";
+let photoDataUrl = "";
+let monoOn = false;
+let items = [];
+
+function loadItems() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    items = raw ? JSON.parse(raw) : [];
+  } catch (e) { items = []; }
+  document.getElementById("shelfCount").textContent = items.length;
+  const nextNum = items.length + 1;
+  document.getElementById("inCh").value = "DAY " + String(nextNum).padStart(2, "0");
+  document.getElementById("pvPageNum").textContent = "p." + String(nextNum).padStart(2, "0");
+  try {
+    const dRaw = localStorage.getItem(DRAFT_KEY);
+    if (dRaw) {
+      const d = JSON.parse(dRaw);
+      if (d.theme) setTheme(d.theme, true);
+      if (d.ch) document.getElementById("inCh").value = d.ch;
+      if (typeof d.title === "string") document.getElementById("inTitle").value = d.title;
+      if (typeof d.author === "string") document.getElementById("inAuthor").value = d.author;
+      if (typeof d.body === "string") document.getElementById("inBody").value = d.body;
+      if (typeof d.mono === "boolean") {
+        monoOn = d.mono;
+        document.getElementById("btnMono").classList.toggle("on", monoOn);
+        document.getElementById("pvPhotoBox").classList.toggle("mono", monoOn);
+      }
+      if (d.photo) {
+        photoDataUrl = d.photo;
+        document.getElementById("pvPhoto").src = d.photo;
+        document.getElementById("pvPhotoBox").style.display = "block";
+        document.getElementById("btnClearPhoto").style.display = "inline-block";
+        syncPresetSelection();
+      }
+    }
+  } catch (e) {}
+}
+
+function saveDraft() {
+  try {
+    const p = photoDataUrl && (photoDataUrl.startsWith("presets/") || photoDataUrl.length < 300000) ? photoDataUrl : "";
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      theme: currentTheme,
+      ch: document.getElementById("inCh").value,
+      title: document.getElementById("inTitle").value,
+      author: document.getElementById("inAuthor").value,
+      body: document.getElementById("inBody").value,
+      photo: p,
+      mono: monoOn
+    }));
+  } catch (e) {}
+}
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}. ${m}. ${day}`;
+}
+
+function setTheme(t, skipSave) {
+  currentTheme = THEME_META[t] ? t : "aqua";
+  document.querySelectorAll(".theme-btn").forEach(b => {
+    b.classList.toggle("selected", b.dataset.theme === currentTheme);
+  });
+  document.getElementById("bookPage").className = "book-page " + currentTheme;
+  document.getElementById("pvChip").textContent = THEME_META[currentTheme].chip;
+  if (!skipSave) saveDraft();
+}
+
+function toggleMono() {
+  monoOn = !monoOn;
+  document.getElementById("btnMono").classList.toggle("on", monoOn);
+  document.getElementById("pvPhotoBox").classList.toggle("mono", monoOn);
+  saveDraft();
+}
+
+function syncPresetSelection() {
+  document.querySelectorAll(".preset-btn").forEach(b => {
+    b.classList.toggle("selected", b.dataset.src === photoDataUrl);
+  });
+}
+
+function selectPreset(src) {
+  if (photoDataUrl === src) {
+    clearPhoto();
+    return;
+  }
+  photoDataUrl = src;
+  document.getElementById("inPhoto").value = "";
+  document.getElementById("pvPhoto").src = src;
+  document.getElementById("pvPhotoBox").style.display = "block";
+  document.getElementById("btnClearPhoto").style.display = "inline-block";
+  syncPresetSelection();
+  saveDraft();
+}
+
+function onPickPhoto(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    photoDataUrl = reader.result;
+    document.getElementById("pvPhoto").src = photoDataUrl;
+    document.getElementById("pvPhotoBox").style.display = "block";
+    document.getElementById("btnClearPhoto").style.display = "inline-block";
+    syncPresetSelection();
+    saveDraft();
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearPhoto() {
+  photoDataUrl = "";
+  document.getElementById("inPhoto").value = "";
+  document.getElementById("pvPhotoBox").style.display = "none";
+  document.getElementById("btnClearPhoto").style.display = "none";
+  syncPresetSelection();
+  saveDraft();
+}
+
+let currentAudioSrc = "";
+let currentAudioName = "";
+let customAudioObjUrl = "";
+function onPickAudio(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  if (customAudioObjUrl) URL.revokeObjectURL(customAudioObjUrl);
+  customAudioObjUrl = URL.createObjectURL(file);
+  const player = document.getElementById("bgmPlayer");
+  document.querySelectorAll(".bgm-chip").forEach(c => c.classList.remove("playing"));
+  player.src = customAudioObjUrl;
+  currentAudioSrc = customAudioObjUrl;
+  currentAudioName = file.name;
+  player.play().then(() => {
+    document.getElementById("bgmStatus").textContent = "재생 중 · " + file.name;
+  }).catch(() => {
+    document.getElementById("bgmStatus").textContent = "선택됨 · " + file.name;
+  });
+  document.getElementById("bgmDownload").style.display = "none";
+}
+
+function toggleAudio(btn) {
+  const player = document.getElementById("bgmPlayer");
+  const src = btn.dataset.audio;
+  const name = btn.dataset.name;
+  const dl = document.getElementById("bgmDownload");
+  const status = document.getElementById("bgmStatus");
+  if (currentAudioSrc === src && !player.paused) {
+    player.pause();
+    btn.classList.remove("playing");
+    status.textContent = "일시정지됨 · 다시 누르면 재생";
+    return;
+  }
+  document.querySelectorAll(".bgm-chip").forEach(c => c.classList.remove("playing"));
+  if (currentAudioSrc !== src) {
+    player.src = src;
+    currentAudioSrc = src;
+    currentAudioName = name;
+  }
+  player.play().then(() => {
+    btn.classList.add("playing");
+    status.textContent = "재생 중 · " + btn.textContent.trim();
+  }).catch(() => {
+    status.textContent = "재생하려면 한 번 더 눌러 주세요";
+  });
+  dl.style.display = "inline-block";
+}
+
+async function downloadBgm() {
+  if (!currentAudioSrc) return;
+  try {
+    const res = await fetch(currentAudioSrc);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = currentAudioName || "bgm.mp3";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("음악 파일을 저장했어요!");
+  } catch (e) {
+    showToast("저장에 실패했어요");
+  }
+}
+
+function renderPreview(fromUser) {
+  document.getElementById("pvDate").textContent = getTodayStr();
+  document.getElementById("pvCh").textContent = document.getElementById("inCh").value.trim() || "DAY 01";
+  document.getElementById("pvTitle").textContent = document.getElementById("inTitle").value.trim() || "제목 없음";
+  const auth = document.getElementById("inAuthor").value.trim() || "나의 하루";
+  document.getElementById("pvAuthor").textContent = auth.includes("오늘, 한 쪽") ? auth : `${auth} · 오늘, 한 쪽`;
+  document.getElementById("pvBody").textContent = document.getElementById("inBody").value;
+  if (fromUser) saveDraft();
+}
+
+let recognition = null;
+let isListening = false;
+function toggleVoice() {
+  const btn = document.getElementById("btnVoice");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    showToast("이 브라우저에선 키보드 마이크(🎤)를 써 주세요");
+    return;
+  }
+  if (isListening && recognition) {
+    recognition.stop();
+    return;
+  }
+  recognition = new SR();
+  recognition.lang = "ko-KR";
+  recognition.interimResults = false;
+  recognition.continuous = false;
+  recognition.onstart = () => {
+    isListening = true;
+    btn.classList.add("listening");
+    btn.textContent = "🔴 듣는 중... (누르면 중지)";
+  };
+  recognition.onresult = (event) => {
+    const transcript = Array.from(event.results).map(r => r[0].transcript).join(" ").trim();
+    if (transcript) {
+      const box = document.getElementById("inBody");
+      box.value = box.value.trim() ? box.value.trim() + "\n" + transcript : transcript;
+      renderPreview(true);
+      showToast("음성을 적었어요!");
+    }
+  };
+  recognition.onerror = () => {
+    showToast("마이크 권한이 없거나 지원되지 않는 환경이에요");
+  };
+  recognition.onend = () => {
+    isListening = false;
+    btn.classList.remove("listening");
+    btn.textContent = "🎤 말로 쓰기";
+  };
+  try {
+    recognition.start();
+  } catch (e) {
+    showToast("마이크를 시작할 수 없어요");
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function saveToShelf() {
+  const savedPhoto = photoDataUrl && (photoDataUrl.startsWith("presets/") || photoDataUrl.length < 300000) ? photoDataUrl : "";
+  const item = {
+    id: Date.now(),
+    pageNum: items.length + 1,
+    date: getTodayStr(),
+    theme: currentTheme,
+    ch: document.getElementById("inCh").value.trim() || "DAY 01",
+    title: document.getElementById("inTitle").value.trim() || "제목 없음",
+    body: document.getElementById("inBody").value.trim(),
+    photo: savedPhoto,
+    mono: monoOn
+  };
+  items.unshift(item);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  document.getElementById("shelfCount").textContent = items.length;
+  showToast("내 서재에 꽂았어요!");
+}
+
+function switchTab(tab) {
+  document.getElementById("tabWrite").classList.toggle("active", tab === "write");
+  document.getElementById("tabShelf").classList.toggle("active", tab === "shelf");
+  document.getElementById("viewWrite").style.display = tab === "write" ? "block" : "none";
+  document.getElementById("viewShelf").style.display = tab === "shelf" ? "block" : "none";
+  if (tab === "shelf") renderShelf();
+}
+
+function renderShelf() {
+  const list = document.getElementById("shelfList");
+  if (!items.length) {
+    list.innerHTML = `<div class="empty">아직 서재에 꽂힌 쪽이 없어요.<br>첫 번째 하루 한 쪽을 찍어 보세요!</div>`;
+    return;
+  }
+  list.innerHTML = items.map(it => {
+    const m = THEME_META[it.theme] || THEME_META.aqua;
+    return `
+      <div class="shelf-item" onclick="loadFromShelf(${it.id})">
+        <div class="spine" style="background:${m.spine}"></div>
+        <div class="shelf-meta">
+          <strong>${escapeHtml(it.ch)} · ${escapeHtml(it.title)}</strong>
+          <span>${escapeHtml(it.date)} · ${m.name}</span>
+        </div>
+        <div class="shelf-pg">p.${String(it.pageNum).padStart(2,"0")}</div>
+      </div>`;
+  }).join("");
+}
+
+function loadFromShelf(id) {
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  setTheme(it.theme);
+  document.getElementById("inCh").value = it.ch;
+  document.getElementById("inTitle").value = it.title;
+  document.getElementById("inBody").value = it.body;
+  document.getElementById("pvPageNum").textContent = "p." + String(it.pageNum).padStart(2,"0");
+  monoOn = Boolean(it.mono);
+  document.getElementById("btnMono").classList.toggle("on", monoOn);
+  document.getElementById("pvPhotoBox").classList.toggle("mono", monoOn);
+  if (it.photo) {
+    photoDataUrl = it.photo;
+    document.getElementById("pvPhoto").src = it.photo;
+    document.getElementById("pvPhotoBox").style.display = "block";
+    document.getElementById("btnClearPhoto").style.display = "inline-block";
+  } else {
+    clearPhoto();
+  }
+  syncPresetSelection();
+  renderPreview();
+  switchTab("write");
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function drawRadialGlow(ctx, x, y, r, color) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, color);
+  g.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 900, 1200);
+}
+
+function drawPosterBg(ctx, t) {
+  const W = 900, H = 1200;
+  if (t === "aqua") {
+    ctx.fillStyle = "#0f766e"; ctx.fillRect(0,0,W,H);
+    drawRadialGlow(ctx, 160, 140, 560, "#99f6e4");
+    drawRadialGlow(ctx, 780, 280, 540, "#38bdf8");
+    drawRadialGlow(ctx, 420, 1100, 580, "#2dd4bf");
+  } else if (t === "lumi") {
+    const g = ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0, "#1d4ed8"); g.addColorStop(1, "#1e1b4b");
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    drawRadialGlow(ctx, 740, 160, 520, "#60a5fa");
+    drawRadialGlow(ctx, 140, 1020, 540, "#4338ca");
+  } else if (t === "aurora") {
+    ctx.fillStyle = "#ede9fe"; ctx.fillRect(0,0,W,H);
+    drawRadialGlow(ctx, 130, 180, 560, "#c4b5fd");
+    drawRadialGlow(ctx, 760, 260, 520, "#fbcfe8");
+    drawRadialGlow(ctx, 420, 1060, 560, "#7dd3fc");
+  } else if (t === "sunset") {
+    const g = ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0, "#f43f5e"); g.addColorStop(1, "#be123c");
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    drawRadialGlow(ctx, 760, 140, 500, "#fde047");
+    drawRadialGlow(ctx, 180, 540, 560, "#fb923c");
+  } else if (t === "poppink") {
+    const g = ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0, "#f472b6"); g.addColorStop(1, "#db2777");
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    drawRadialGlow(ctx, 180, 180, 560, "#fbcfe8");
+    drawRadialGlow(ctx, 740, 960, 560, "#e7c6b9");
+  } else if (t === "lime") {
+    const g = ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0, "#bef264"); g.addColorStop(1, "#3f6212");
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    drawRadialGlow(ctx, 140, 200, 540, "#ecfccb");
+    drawRadialGlow(ctx, 760, 920, 540, "#84cc16");
+  } else if (t === "chili") {
+    const g = ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0, "#991b1b"); g.addColorStop(1, "#2a060b");
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    drawRadialGlow(ctx, 740, 180, 520, "#ef4444");
+    drawRadialGlow(ctx, 160, 1020, 560, "#881337");
+  } else {
+    const g = ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0, "#115e59"); g.addColorStop(1, "#042f2e");
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    drawRadialGlow(ctx, 740, 180, 500, "#2dd4bf");
+  }
+}
+
+async function downloadImage() {
+  const meta = THEME_META[currentTheme] || THEME_META.aqua;
+  const W = 900, H = 1200;
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  drawPosterBg(ctx, currentTheme);
+
+  // Poster top chip & date
+  ctx.fillStyle = meta.lightTop ? "rgba(255,255,255,0.62)" : "rgba(255,255,255,0.24)";
+  ctx.beginPath();
+  ctx.roundRect(48, 46, 390, 44, 22);
+  ctx.fill();
+
+  ctx.fillStyle = meta.lightTop ? "#111218" : "#ffffff";
+  ctx.font = "800 20px Pretendard, sans-serif";
+  ctx.fillText(meta.chip, 68, 75);
+  const dt = document.getElementById("pvDate").textContent;
+  ctx.font = "700 22px Pretendard, sans-serif";
+  ctx.fillText(dt, W - 52 - ctx.measureText(dt).width, 76);
+
+  // Glass card
+  ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+  ctx.beginPath();
+  ctx.roundRect(44, 118, W - 88, H - 162, 40);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.75)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  const pad = 92;
+  ctx.fillStyle = "#52525b";
+  ctx.font = "800 24px Pretendard, sans-serif";
+  ctx.fillText(document.getElementById("pvCh").textContent, pad, 186);
+
+  ctx.fillStyle = "#111214";
+  ctx.font = "800 54px Pretendard, sans-serif";
+  ctx.fillText(document.getElementById("pvTitle").textContent, pad, 256);
+
+  let y = 316;
+  if (photoDataUrl) {
+    const img = new Image();
+    img.src = photoDataUrl;
+    await new Promise(res => { img.onload = res; img.onerror = res; });
+    const boxW = W - pad * 2, boxH = 360;
+    ctx.save();
+    if (monoOn) ctx.filter = "grayscale(100%) contrast(1.06)";
+    const ratio = Math.max(boxW / img.width, boxH / img.height);
+    const dw = img.width * ratio, dh = img.height * ratio;
+    ctx.beginPath();
+    ctx.roundRect(pad, y, boxW, boxH, 26);
+    ctx.clip();
+    ctx.drawImage(img, pad + (boxW - dw) / 2, y + (boxH - dh) / 2, dw, dh);
+    ctx.restore();
+    y += boxH + 56;
+  } else {
+    y += 18;
+  }
+
+  ctx.fillStyle = "#27272a";
+  ctx.font = "32px Hahmlet, serif";
+  const lines = wrapText(ctx, document.getElementById("inBody").value, W - pad * 2);
+  for (const line of lines) {
+    ctx.fillText(line, pad, y);
+    y += 58;
+  }
+
+  ctx.fillStyle = "rgba(17,18,20,0.1)";
+  ctx.fillRect(pad, H - 146, W - pad * 2, 2);
+  ctx.fillStyle = "#52525b";
+  ctx.font = "700 24px Pretendard, sans-serif";
+  const auth = document.getElementById("inAuthor").value.trim() || "나의 하루";
+  const footLabel = auth.includes("오늘, 한 쪽") ? auth : `${auth} · 오늘, 한 쪽`;
+  ctx.fillText(footLabel, pad, H - 96);
+  const pg = document.getElementById("pvPageNum").textContent;
+  ctx.fillText(pg, W - pad - ctx.measureText(pg).width, H - 96);
+
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "오늘한쪽.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("이미지로 저장했어요!");
+  }, "image/png");
+}
+
+function wrapText(ctx, text, maxW) {
+  const out = [];
+  for (const raw of text.split("\n")) {
+    let cur = "";
+    for (const ch of raw) {
+      if (ctx.measureText(cur + ch).width > maxW && cur) {
+        out.push(cur);
+        cur = ch;
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur);
+  }
+  return out;
+}
+
+loadItems();
+renderPreview();
+</script>
+</body>
+</html>
