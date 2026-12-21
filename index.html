@@ -1724,30 +1724,6 @@ function clearPhoto() {
   saveDraft();
 }
 
-/* ── 사진 프롬프트(외부 웹) ──────────────── */
-function copyPhotoPrompt() {
-  const title = $("inTitle").value.trim() || "오늘의 하루";
-  const body = $("inBody").value.trim() || "";
-  const themeName = (THEME_META[currentTheme] || THEME_META.aqua).name;
-  const promptText = `아래 일기 글의 분위기와 감정에 어울리는 감성 필름 사진 한 장을 만들어 줘.\n- 제목: ${title}\n- 내용: ${body}\n- 전체 색감 톤: ${themeName}\n- 조건: 글자나 워터마크 없이, 16:9 가로 구도의 잔잔하고 따뜻한 사진 스타일`;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(promptText).then(() => showToast("복사 완료! 챗GPT·제미나이에 붙여넣어 보세요")).catch(() => fallbackCopy(promptText));
-  } else {
-    fallbackCopy(promptText);
-  }
-}
-function fallbackCopy(text) {
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand("copy"); showToast("복사 완료! 챗GPT·제미나이에 붙여넣어 보세요"); }
-  catch (e) { showToast("복사에 실패했어요"); }
-  ta.remove();
-}
-
 /* ── 음악 ────────────────────────────────── */
 function setMood(key) {
   currentMood = key;
@@ -2456,6 +2432,28 @@ function showToast(msg) {
 }
 
 /* ── 시작 ────────────────────────────────── */
+function copyPhotoPrompt() {
+  const title = $("inTitle").value.trim() || "오늘의 하루";
+  const body = $("inBody").value.trim() || "";
+  const themeName = (THEME_META[currentTheme] || THEME_META.aqua).name;
+  const promptText = `아래 일기 글의 분위기와 감정에 어울리는 감성 필름 사진 한 장을 만들어 줘.\n- 제목: ${title}\n- 내용: ${body}\n- 전체 색감 톤: ${themeName}\n- 조건: 글자나 워터마크 없이, 16:9 가로 구도의 잔잔하고 따뜻한 사진 스타일`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(promptText).then(() => showToast("복사 완료! 챗GPT·제미나이에 붙여넣어 보세요")).catch(() => fallbackCopy(promptText));
+  } else {
+    fallbackCopy(promptText);
+  }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast("복사 완료! 챗GPT·제미나이에 붙여넣어 보세요"); }
+  catch (e) { showToast("복사에 실패했어요"); }
+  ta.remove();
+}
 let recognition = null;
 let isListening = false;
 function toggleVoice() {
