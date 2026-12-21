@@ -281,6 +281,8 @@
     padding: 11px 14px;
     border-radius: 12px;
     min-height: 44px;
+    border: 0;
+    cursor: pointer;
   }
   .magic-btn:active { opacity: 0.85; }
   .voice-btn {
@@ -723,6 +725,9 @@
           <img src="presets/bakery-bread.jpg" alt="갓 구운 빵"><span>갓 구운 빵</span>
         </button>
       </div>
+      <div class="magic-row">
+        <button type="button" class="magic-btn" onclick="copyPhotoPrompt()">✨ 이 글에 맞는 AI 사진 프롬프트 복사</button>
+      </div>
     </div>
 
     <div class="section">
@@ -916,6 +921,34 @@ function syncPresetSelection() {
   document.querySelectorAll(".preset-btn").forEach(b => {
     b.classList.toggle("selected", b.dataset.src === photoDataUrl);
   });
+}
+
+function copyPhotoPrompt() {
+  const title = document.getElementById("inTitle").value.trim() || "오늘의 하루";
+  const body = document.getElementById("inBody").value.trim() || "";
+  const themeName = (THEME_META[currentTheme] || THEME_META.aqua).name;
+  const promptText = `아래 일기 글의 분위기와 감정에 어울리는 감성 필름 사진 한 장을 만들어 줘.\n- 제목: ${title}\n- 내용: ${body}\n- 전체 색감 톤: ${themeName}\n- 조건: 글자나 워터마크 없이, 16:9 가로 구도의 잔잔하고 따뜻한 사진 스타일`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(promptText).then(() => {
+      showToast("복사 완료! 챗GPT·제미나이에 붙여넣어 보세요");
+    }).catch(() => fallbackCopy(promptText));
+  } else {
+    fallbackCopy(promptText);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast("복사 완료! 챗GPT·제미나이에 붙여넣어 보세요");
+  } catch (e) {
+    showToast("복사에 실패했어요");
+  }
+  ta.remove();
 }
 
 function selectPreset(src) {
