@@ -133,6 +133,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
   }
   .label small { font-weight: 500; opacity: 0.85; }
 
@@ -320,27 +322,42 @@
     gap: 8px;
   }
   .bgm-chips {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
-    overflow-x: auto;
-    min-width: 0;
-    scrollbar-width: none;
+    max-height: 164px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 120, 128, 0.35) transparent;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
-  .bgm-chips::-webkit-scrollbar { display: none; }
+  .bgm-chips::-webkit-scrollbar { width: 4px; }
+  .bgm-chips::-webkit-scrollbar-thumb { background: rgba(120, 120, 128, 0.35); border-radius: 999px; }
+  .bgm-chips::-webkit-scrollbar-track { background: transparent; }
+  @media (min-width: 560px) {
+    .bgm-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .bgm-chip {
-    flex: none;
+    width: 100%;
+    min-width: 0;
     border: 1px solid var(--line);
     background: #f5f5f7;
     color: var(--ink);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 8px 12px;
+    letter-spacing: -0.02em;
+    line-height: 18px;
+    padding: 9px 10px;
     border-radius: 999px;
     cursor: pointer;
     min-height: 36px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .bgm-chip.playing {
     background: #111214;
@@ -379,6 +396,21 @@
     flex: none;
   }
   .bgm-pick input { display: none; }
+  .bgm-pick { grid-column: 1 / -1; justify-content: center; }
+  .bgm-count {
+    display: inline-block;
+    margin-left: 3px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    padding: 1px 7px;
+    border-radius: 999px;
+    vertical-align: 1px;
+  }
+  body.bg-dark .bgm-count { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
+  body.bg-dark .bgm-chip.playing { background: var(--accent); border-color: var(--accent); color: #fff; }
 
   /* 2026-2027 Trend Poster & Glass Card */
   .preview-wrap {
@@ -732,7 +764,7 @@
 
     <div class="section">
       <div class="label">
-        <span>분위기 배경음악 (1분 연주곡)</span>
+        <span>분위기 배경음악 (1분 연주곡) <b class="bgm-count">총 30곡</b></span>
         <small>SNS 릴스·스토리용 저장 가능</small>
       </div>
       <div class="bgm-bar">
@@ -744,6 +776,33 @@
           <button class="bgm-chip" data-audio="audio/rain-lofi.mp3" data-name="비오는밤_로파이.mp3" onclick="toggleAudio(this)">🌧️ 비 오는 밤 로파이</button>
           <button class="bgm-chip" data-audio="audio/warm-morning.mp3" data-name="따뜻한아침_어쿠스틱.mp3" onclick="toggleAudio(this)">☀️ 따뜻한 아침 어쿠스틱</button>
           <button class="bgm-chip" data-audio="audio/night-piano.mp3" data-name="고요한밤_피아노.mp3" onclick="toggleAudio(this)">🌙 고요한 밤 피아노</button>
+          <button class="bgm-chip" data-audio="audio/cafe-jazz.mp3" data-name="카페재즈_피아노트리오.mp3" onclick="toggleAudio(this)">☕ 카페 재즈</button>
+          <button class="bgm-chip" data-audio="audio/afternoon-walk.mp3" data-name="오후산책_우쿨렐레.mp3" onclick="toggleAudio(this)">🍃 오후 산책</button>
+          <button class="bgm-chip" data-audio="audio/sunset-cello.mp3" data-name="해질녘노을_첼로.mp3" onclick="toggleAudio(this)">🌇 해질녘 노을</button>
+          <button class="bgm-chip" data-audio="audio/dawn-2am.mp3" data-name="새벽2시_앰비언트.mp3" onclick="toggleAudio(this)">🌌 새벽 2시</button>
+          <button class="bgm-chip" data-audio="audio/spring-cherry.mp3" data-name="봄벚꽃_플루트.mp3" onclick="toggleAudio(this)">🌸 봄 벚꽃</button>
+          <button class="bgm-chip" data-audio="audio/autumn-leaves.mp3" data-name="가을낙엽_클래식기타.mp3" onclick="toggleAudio(this)">🍂 가을 낙엽</button>
+          <button class="bgm-chip" data-audio="audio/snowy-night.mp3" data-name="눈오는밤_오르골.mp3" onclick="toggleAudio(this)">❄️ 눈 오는 밤</button>
+          <button class="bgm-chip" data-audio="audio/commuter-citypop.mp3" data-name="퇴근길전철_시티팝.mp3" onclick="toggleAudio(this)">🚇 퇴근길 전철</button>
+          <button class="bgm-chip" data-audio="audio/sunday-bossa.mp3" data-name="일요일아침_보사노바.mp3" onclick="toggleAudio(this)">🥐 일요일 아침</button>
+          <button class="bgm-chip" data-audio="audio/deep-focus.mp3" data-name="깊은집중_마림바.mp3" onclick="toggleAudio(this)">🎧 깊은 집중</button>
+          <button class="bgm-chip" data-audio="audio/ocean-harp.mp3" data-name="바다파도_하프.mp3" onclick="toggleAudio(this)">🌊 바다 파도</button>
+          <button class="bgm-chip" data-audio="audio/small-comfort.mp3" data-name="작은위로_현악.mp3" onclick="toggleAudio(this)">🤍 작은 위로</button>
+          <button class="bgm-chip" data-audio="audio/starry-night.mp3" data-name="별헤는밤_칼림바.mp3" onclick="toggleAudio(this)">✨ 별 헤는 밤</button>
+          <button class="bgm-chip" data-audio="audio/after-rain.mp3" data-name="비온뒤맑음_피아노벨.mp3" onclick="toggleAudio(this)">🌤️ 비 온 뒤 맑음</button>
+          <button class="bgm-chip" data-audio="audio/library-page.mp3" data-name="책장넘기는소리_피아노.mp3" onclick="toggleAudio(this)">📖 책장 넘기는 소리</button>
+          <button class="bgm-chip" data-audio="audio/train-trip.mp3" data-name="기차여행_포크기타.mp3" onclick="toggleAudio(this)">🚂 기차 여행</button>
+          <button class="bgm-chip" data-audio="audio/midnight-radio.mp3" data-name="심야라디오_로파이.mp3" onclick="toggleAudio(this)">📻 심야 라디오</button>
+          <button class="bgm-chip" data-audio="audio/first-snow.mp3" data-name="첫눈설렘_글로켄슈필.mp3" onclick="toggleAudio(this)">⛄ 첫눈 설렘</button>
+          <button class="bgm-chip" data-audio="audio/forest-morning.mp3" data-name="숲속아침_플루트.mp3" onclick="toggleAudio(this)">🌲 숲속 아침</button>
+          <button class="bgm-chip" data-audio="audio/smoky-sax.mp3" data-name="혼술밤_색소폰재즈.mp3" onclick="toggleAudio(this)">🥃 혼술 밤</button>
+          <button class="bgm-chip" data-audio="audio/monday-cheer.mp3" data-name="월요일응원_인디팝.mp3" onclick="toggleAudio(this)">🌱 월요일 응원</button>
+          <button class="bgm-chip" data-audio="audio/quiet-attic.mp3" data-name="고요한다락방_피아노.mp3" onclick="toggleAudio(this)">🕯️ 고요한 다락방</button>
+          <button class="bgm-chip" data-audio="audio/summer-breeze.mp3" data-name="여름밤산들바람_보사.mp3" onclick="toggleAudio(this)">🍉 여름밤 산들바람</button>
+          <button class="bgm-chip" data-audio="audio/old-album.mp3" data-name="오래된사진첩_왈츠.mp3" onclick="toggleAudio(this)">📷 오래된 사진첩</button>
+          <button class="bgm-chip" data-audio="audio/rain-drive.mp3" data-name="빗속드라이브_신스웨이브.mp3" onclick="toggleAudio(this)">🚗 빗속 드라이브</button>
+          <button class="bgm-chip" data-audio="audio/tea-gayageum.mp3" data-name="따뜻한차한잔_가야금.mp3" onclick="toggleAudio(this)">🍵 따뜻한 차 한 잔</button>
+          <button class="bgm-chip" data-audio="audio/lullaby-tomorrow.mp3" data-name="내일을위한자장가.mp3" onclick="toggleAudio(this)">💤 내일을 위한 자장가</button>
         </div>
         <div class="bgm-sub">
           <span id="bgmStatus">곡을 고르거나 내 폰 음악을 얹어 보세요</span>
