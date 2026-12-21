@@ -1638,6 +1638,13 @@ function labelForPhoto(src) {
   if (String(src).startsWith("presets/")) return "사진";
   return "내 사진";
 }
+/* 예전 버전이 저장한 이모지 붙은 라벨을 깨끗한 이름으로 되돌린다 */
+function cleanPhotoLabel(label, src) {
+  if (src && (src.startsWith("presets/") || PRESETS.some(p => p.src === src))) return labelForPhoto(src);
+  const stripped = String(label || "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{2300}-\u{23FF}]/gu, "").trim();
+  if (stripped) return stripped;
+  return labelForPhoto(src || "");
+}
 
 /* ── 렌더: 시트 내용 ─────────────────────── */
 function renderThemeGrid() {
@@ -1811,7 +1818,7 @@ function loadState() {
       monoOn = Boolean(d.mono);
       if (d.photo) {
         photoDataUrl = d.photo;
-        photoLabel = d.photoLabel || labelForPhoto(d.photo);
+        photoLabel = cleanPhotoLabel(d.photoLabel, d.photo);
       }
     }
   } catch (e) {}
@@ -2090,7 +2097,7 @@ function loadFromShelf(id) {
   monoOn = Boolean(it.mono);
   if (it.photo) {
     photoDataUrl = it.photo;
-    photoLabel = it.photoLabel || labelForPhoto(it.photo);
+    photoLabel = cleanPhotoLabel(it.photoLabel, it.photo);
   } else {
     photoDataUrl = "";
     photoLabel = "";
@@ -2135,7 +2142,7 @@ async function resaveItemImage() {
     date: it.date || getTodayStr(),
     pageNum: it.pageNum || 1,
     photo: it.photo || "",
-    photoLabel: it.photoLabel || labelForPhoto(it.photo || ""),
+    photoLabel: cleanPhotoLabel(it.photoLabel, it.photo || ""),
     mono: Boolean(it.mono)
   };
   const blob = await renderPosterBlob(data);
