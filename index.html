@@ -7,25 +7,29 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#effcf9">
+<meta name="color-scheme" content="light only">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&display=swap">
 <style>
   :root {
-    --bg: #f4f4f6;
-    --panel: #ffffff;
-    --line: #e4e4e8;
+    color-scheme: light only;
+    --bg: linear-gradient(165deg, #ecfdf8 0%, #f0f7ff 52%, #faf5ff 100%);
+    --panel: rgba(255, 255, 255, 0.92);
+    --line: rgba(17, 18, 20, 0.09);
     --ink: #111214;
-    --muted: #6b6c72;
-    --accent: #111214;
+    --muted: #5c5e66;
+    --accent: #0f766e;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     min-height: 100%;
     background: var(--bg);
+    background-attachment: fixed;
     color: var(--ink);
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-tap-highlight-color: transparent;
+    transition: background .3s ease;
   }
   .wrap {
     max-width: 540px;
@@ -716,14 +720,14 @@
 const STORAGE_KEY = "one_page_today_items_v1";
 const DRAFT_KEY = "one_page_today_draft_v1";
 const THEME_META = {
-  aqua:    { name: "아쿠아 스플래시", chip: "PANTONE 2027 · AQUA SPLASH", spine: "#2dd4bf", lightTop: false },
-  lumi:    { name: "루미너스 블루",   chip: "WGSN 2027 · LUMINOUS BLUE",  spine: "#2563eb", lightTop: false },
-  aurora:  { name: "오로라 라벤더",   chip: "SS27 · AURORA LAVENDER",     spine: "#c4b5fd", lightTop: true },
-  sunset:  { name: "선셋 코럴",       chip: "SS27 · LANGOUSTINO CORAL",   spine: "#fb7185", lightTop: false },
-  poppink: { name: "팝 핑크 클레이",  chip: "WGSN SS27 · POP PINK",       spine: "#f472b6", lightTop: false },
-  lime:    { name: "샤르트뢰즈 라임", chip: "VOGUE 27 · CHARTREUSE",      spine: "#a3e635", lightTop: true },
-  chili:   { name: "칠리 딥레드",     chip: "VOGUE 27 · CHILI PEPPER",    spine: "#b91c1c", lightTop: false },
-  teal:    { name: "딥 틸",           chip: "WGSN · TRANSFORMATIVE TEAL", spine: "#0f766e", lightTop: false }
+  aqua:    { name: "아쿠아 스플래시", chip: "PANTONE 2027 · AQUA SPLASH", spine: "#2dd4bf", lightTop: false, pageBg: "linear-gradient(165deg, #e6fcf7 0%, #eef7ff 55%, #f5f3ff 100%)", accent: "#0f766e" },
+  lumi:    { name: "루미너스 블루",   chip: "WGSN 2027 · LUMINOUS BLUE",  spine: "#2563eb", lightTop: false, pageBg: "linear-gradient(165deg, #eef4ff 0%, #e8edff 55%, #f3f0ff 100%)", accent: "#1d4ed8" },
+  aurora:  { name: "오로라 라벤더",   chip: "SS27 · AURORA LAVENDER",     spine: "#c4b5fd", lightTop: true,  pageBg: "linear-gradient(165deg, #f5f0ff 0%, #fdf2f8 55%, #eff8ff 100%)", accent: "#6d28d9" },
+  sunset:  { name: "선셋 코럴",       chip: "SS27 · LANGOUSTINO CORAL",   spine: "#fb7185", lightTop: false, pageBg: "linear-gradient(165deg, #fff4ed 0%, #fff0f3 55%, #fef9c3 100%)", accent: "#e11d48" },
+  poppink: { name: "팝 핑크 클레이",  chip: "WGSN SS27 · POP PINK",       spine: "#f472b6", lightTop: false, pageBg: "linear-gradient(165deg, #fdf2f8 0%, #fff1f5 55%, #faf5f0 100%)", accent: "#db2777" },
+  lime:    { name: "샤르트뢰즈 라임", chip: "VOGUE 27 · CHARTREUSE",      spine: "#a3e635", lightTop: true,  pageBg: "linear-gradient(165deg, #f4fce3 0%, #f7fee7 55%, #ecfdf5 100%)", accent: "#4d7c0f" },
+  chili:   { name: "칠리 딥레드",     chip: "VOGUE 27 · CHILI PEPPER",    spine: "#b91c1c", lightTop: false, pageBg: "linear-gradient(165deg, #fff1f2 0%, #fff5f5 55%, #fef2f2 100%)", accent: "#991b1b" },
+  teal:    { name: "딥 틸",           chip: "WGSN · TRANSFORMATIVE TEAL", spine: "#0f766e", lightTop: false, pageBg: "linear-gradient(165deg, #e6f7f5 0%, #effaf8 55%, #f0f9ff 100%)", accent: "#115e59" }
 };
 
 let currentTheme = "aqua";
@@ -790,11 +794,14 @@ function getTodayStr() {
 
 function setTheme(t, skipSave) {
   currentTheme = THEME_META[t] ? t : "aqua";
+  const m = THEME_META[currentTheme];
+  document.documentElement.style.setProperty("--bg", m.pageBg);
+  document.documentElement.style.setProperty("--accent", m.accent);
   document.querySelectorAll(".theme-btn").forEach(b => {
     b.classList.toggle("selected", b.dataset.theme === currentTheme);
   });
   document.getElementById("bookPage").className = "book-page " + currentTheme;
-  document.getElementById("pvChip").textContent = THEME_META[currentTheme].chip;
+  document.getElementById("pvChip").textContent = m.chip;
   if (!skipSave) saveDraft();
 }
 
