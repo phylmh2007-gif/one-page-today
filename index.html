@@ -1286,6 +1286,353 @@
     .dock-btn { font-size: 12px; }
     .save-fab { padding: 0 13px; min-width: 62px; font-size: 12.5px; }
   }
+
+  /* ── 상단 사용법(?) 버튼 ─────────────────── */
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .help-btn {
+    width: 44px; height: 44px; flex: none;
+    border: 0; padding: 0; background: transparent;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 999px;
+  }
+  .help-ring {
+    width: 34px; height: 34px; border-radius: 999px;
+    background: var(--seg-bg); color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .3s, color .2s, transform .1s;
+  }
+  .help-btn .ic { width: 18px; height: 18px; }
+  .help-btn:active .help-ring { transform: scale(0.92); }
+
+  /* ── 첫 실행 사용법 온보딩 ───────────────── */
+  body.ob-open { overflow: hidden; }
+  .ob-modal {
+    position: fixed; inset: 0; z-index: 70;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(7,11,20,0.55);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; transition: opacity .24s ease;
+    --ob-ink: #0f172a;
+    --ob-muted: #475569;
+    --ob-step-bg: rgba(15,23,42,0.07);
+    --ob-step-ink: #0f172a;
+    --ob-card-bg: rgba(255,255,255,0.82);
+    --ob-card-border: rgba(255,255,255,0.95);
+    --ob-card-shadow: 0 4px 14px rgba(15,23,42,0.04);
+    --ob-preview-bg: rgba(255,255,255,0.72);
+    --ob-preview-border: rgba(255,255,255,0.9);
+    --ob-preview-shadow: 0 12px 28px rgba(15,23,42,0.08);
+    --ob-skip-bg: rgba(15,23,42,0.06);
+    --ob-skip-ink: #475569;
+    --ob-dot: rgba(15,23,42,0.18);
+    --ob-dot-on: #0f172a;
+    --ob-check-ink: #334155;
+    --ob-check-border: #94a3b8;
+    --ob-check-bg: #ffffff;
+    --ob-check-on-bg: #0f172a;
+    --ob-check-on-border: #0f172a;
+    --ob-check-mark: #ffffff;
+    --ob-cta-bg: #0f172a;
+    --ob-cta-ink: #ffffff;
+    --ob-cta-shadow: 0 10px 24px rgba(15,23,42,0.2);
+    --ob-fade: rgba(255,255,255,0.92);
+    --ob-fade-0: rgba(255,255,255,0);
+  }
+  .ob-modal.open { opacity: 1; }
+  .ob-panel {
+    width: min(100%, 430px);
+    height: 100dvh;
+    max-height: 880px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    color: var(--ob-ink);
+    outline: none;
+    transform: translateY(14px) scale(0.985);
+    transition: transform .28s cubic-bezier(.2,.9,.25,1), background .35s ease;
+  }
+  .ob-modal.open .ob-panel { transform: none; }
+  .ob-modal.s1 .ob-panel { background: linear-gradient(155deg, #e0f7f7 0%, #f5f3ff 48%, #fdf2f8 100%); }
+  .ob-modal.s2 .ob-panel { background: linear-gradient(155deg, #eef2ff 0%, #fce7f3 50%, #fff7ed 100%); }
+  .ob-modal.s3 .ob-panel { background: linear-gradient(155deg, #ecfdf5 0%, #eff6ff 50%, #f5f3ff 100%); }
+
+  .ob-topbar {
+    flex: none;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: calc(8px + env(safe-area-inset-top)) 14px 2px 22px;
+    min-height: 52px;
+  }
+  .ob-brand { font-size: 13px; font-weight: 800; color: var(--ob-muted); letter-spacing: -0.01em; }
+  .ob-skip {
+    border: 0; background: transparent; padding: 0 4px;
+    min-height: 44px; min-width: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; border-radius: 999px;
+  }
+  .ob-skip-pill {
+    display: inline-flex; align-items: center;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--ob-skip-bg); color: var(--ob-skip-ink);
+    font-size: 12px; font-weight: 700; line-height: 1;
+    transition: background .3s, color .2s;
+  }
+  .ob-skip:active .ob-skip-pill { transform: scale(0.95); }
+
+  .ob-viewport {
+    flex: 1; min-height: 0; overflow: hidden;
+    position: relative; touch-action: pan-y;
+    cursor: grab;
+  }
+  .ob-viewport:active { cursor: grabbing; }
+  .ob-track {
+    display: flex; width: 100%; height: 100%;
+    transition: transform .34s cubic-bezier(.2,.9,.25,1);
+    will-change: transform;
+  }
+  .ob-slide {
+    flex: 0 0 100%; min-width: 0; height: 100%;
+    overflow-y: auto; overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    display: flex; flex-direction: column;
+    padding: 2px 0 6px;
+  }
+  .ob-slide::-webkit-scrollbar { display: none; }
+
+  .ob-hero {
+    flex: none;
+    padding: 2px 22px 8px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .ob-step {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800;
+    background: var(--ob-step-bg); color: var(--ob-step-ink);
+  }
+  .ob-step .ic { width: 14px; height: 14px; }
+  .ob-hero h2 {
+    font-size: 23px; font-weight: 800; letter-spacing: -0.025em;
+    text-align: center; line-height: 1.3; color: var(--ob-ink);
+  }
+  .ob-preview {
+    width: 100%; height: 132px; flex: none;
+    border-radius: 20px;
+    background: var(--ob-preview-bg);
+    border: 1px solid var(--ob-preview-border);
+    box-shadow: var(--ob-preview-shadow);
+    padding: 14px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .ob-mini-card {
+    width: 220px; height: 102px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2dd4bf, #60a5fa);
+    padding: 8px;
+    box-shadow: 0 8px 18px rgba(45,212,191,0.28);
+  }
+  .ob-mini-glass {
+    width: 100%; height: 100%; border-radius: 10px;
+    background: rgba(255,255,255,0.9);
+    padding: 10px 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .ob-mini-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 9px; font-weight: 700; color: #64748b;
+  }
+  .ob-mini-mic {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #0f172a; color: #ffffff;
+    padding: 2px 7px; border-radius: 999px; font-size: 8.5px; font-weight: 700;
+  }
+  .ob-mini-mic svg { width: 9px; height: 9px; }
+  .ob-mini-title { font-size: 13px; font-weight: 800; color: #0f172a; }
+  .ob-mini-lines { display: flex; flex-direction: column; gap: 4px; }
+  .ob-mini-line { height: 5px; border-radius: 99px; background: rgba(15,23,42,0.14); width: 85%; }
+  .ob-mini-line.short { width: 55%; }
+
+  .ob-dock-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+  .ob-swatches { display: flex; gap: 8px; align-items: center; }
+  .ob-sw {
+    width: 24px; height: 24px; border-radius: 999px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(15,23,42,0.15);
+  }
+  .ob-mini-dock {
+    width: 92%;
+    background: rgba(255,255,255,0.94);
+    border-radius: 999px;
+    padding: 7px 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.12);
+    font-size: 11px; font-weight: 700; color: #334155;
+  }
+  .ob-mini-item { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; white-space: nowrap; }
+  .ob-mini-item svg { width: 13px; height: 13px; color: #0f172a; }
+  .ob-mini-save {
+    background: #0f172a; color: #ffffff;
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  }
+
+  .ob-share-wrap { display: flex; align-items: center; gap: 14px; }
+  .ob-poster {
+    flex: none; width: 72px; height: 96px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #34d399, #3b82f6);
+    padding: 6px;
+    box-shadow: 0 8px 18px rgba(59,130,246,0.25);
+  }
+  .ob-poster-in {
+    width: 100%; height: 100%; border-radius: 6px;
+    background: rgba(255,255,255,0.92);
+    padding: 6px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .ob-poster-img { height: 34px; border-radius: 4px; background: linear-gradient(135deg, #cbd5e1, #94a3b8); }
+  .ob-poster-title { font-size: 8px; font-weight: 800; color: #0f172a; white-space: nowrap; letter-spacing: -0.03em; }
+  .ob-poster-in .ob-mini-line { height: 4px; width: 80%; }
+  .ob-poster-foot { font-size: 7px; color: #64748b; display: flex; justify-content: space-between; }
+  .ob-arrow svg { width: 20px; height: 20px; color: #64748b; }
+  .ob-actions { display: flex; flex-direction: column; gap: 6px; }
+  .ob-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #ffffff; border: 1px solid rgba(15,23,42,0.08);
+    padding: 6px 11px; border-radius: 10px;
+    font-size: 11px; font-weight: 700; color: #0f172a;
+    box-shadow: 0 3px 8px rgba(15,23,42,0.06);
+    white-space: nowrap;
+  }
+  .ob-chip svg { width: 13px; height: 13px; color: #0f172a; }
+
+  .ob-cards {
+    flex: none;
+    padding: 4px 20px 10px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .ob-card {
+    background: var(--ob-card-bg);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--ob-card-border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex; align-items: flex-start; gap: 12px;
+    box-shadow: var(--ob-card-shadow);
+  }
+  .ob-ic {
+    width: 34px; height: 34px; flex: none;
+    border-radius: 10px;
+    background: #0f172a; color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ob-ic.blue { background: linear-gradient(135deg, #0284c7, #2563eb); }
+  .ob-ic.violet { background: linear-gradient(135deg, #7c3aed, #db2777); }
+  .ob-ic.teal { background: linear-gradient(135deg, #059669, #0d9488); }
+  .ob-ic .ic { width: 17px; height: 17px; }
+  .ob-card h3 { font-size: 13.5px; font-weight: 800; color: var(--ob-ink); letter-spacing: -0.01em; }
+  .ob-card p { font-size: 11.8px; color: var(--ob-muted); line-height: 1.48; margin-top: 3px; word-break: keep-all; }
+
+  .ob-bottom {
+    flex: none;
+    padding: 10px 20px calc(18px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    background: linear-gradient(to top, var(--ob-fade) 70%, var(--ob-fade-0));
+  }
+  .ob-dots { display: flex; gap: 6px; align-items: center; }
+  .ob-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--ob-dot); transition: width .2s ease, background .2s ease; }
+  .ob-dot.on { width: 20px; background: var(--ob-dot-on); }
+  .ob-check {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 10px;
+    border: 0; border-radius: 999px; background: transparent;
+    font-size: 12.5px; font-weight: 600; color: var(--ob-check-ink);
+    cursor: pointer;
+  }
+  .ob-chk {
+    width: 18px; height: 18px; flex: none;
+    border-radius: 6px;
+    border: 1.8px solid var(--ob-check-border);
+    background: var(--ob-check-bg);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .16s ease, border-color .16s ease;
+  }
+  .ob-chk .ic { width: 12px; height: 12px; stroke: var(--ob-check-mark); opacity: 0; transform: scale(0.6); transition: opacity .14s ease, transform .14s ease; }
+  .ob-check[aria-checked="true"] .ob-chk { background: var(--ob-check-on-bg); border-color: var(--ob-check-on-border); }
+  .ob-check[aria-checked="true"] .ob-chk .ic { opacity: 1; transform: none; }
+  .ob-cta {
+    width: 100%; min-height: 50px;
+    border: 0; border-radius: 16px;
+    background: var(--ob-cta-bg); color: var(--ob-cta-ink);
+    font-size: 14.5px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: var(--ob-cta-shadow);
+    cursor: pointer;
+    transition: transform .1s ease, background .3s ease, color .3s ease;
+  }
+  .ob-cta:active { transform: scale(0.985); }
+  .ob-cta .ic { width: 16px; height: 16px; }
+
+  /* 미드나잇 다크 모드 대응 */
+  body.bg-dark .ob-modal {
+    background: rgba(2,6,23,0.66);
+    --ob-ink: #f8fafc;
+    --ob-muted: #cbd5e1;
+    --ob-step-bg: rgba(255,255,255,0.10);
+    --ob-step-ink: #f1f5f9;
+    --ob-card-bg: rgba(255,255,255,0.08);
+    --ob-card-border: rgba(255,255,255,0.14);
+    --ob-card-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    --ob-preview-bg: rgba(255,255,255,0.07);
+    --ob-preview-border: rgba(255,255,255,0.12);
+    --ob-preview-shadow: 0 12px 28px rgba(0,0,0,0.25);
+    --ob-skip-bg: rgba(255,255,255,0.10);
+    --ob-skip-ink: #e2e8f0;
+    --ob-dot: rgba(255,255,255,0.24);
+    --ob-dot-on: #f8fafc;
+    --ob-check-ink: #e2e8f0;
+    --ob-check-border: #94a3b8;
+    --ob-check-bg: rgba(255,255,255,0.06);
+    --ob-check-on-bg: #f8fafc;
+    --ob-check-on-border: #f8fafc;
+    --ob-check-mark: #0f172a;
+    --ob-cta-bg: #f8fafc;
+    --ob-cta-ink: #0f172a;
+    --ob-cta-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    --ob-fade: rgba(15,23,42,0.94);
+    --ob-fade-0: rgba(15,23,42,0);
+  }
+  body.bg-dark .ob-modal.s1 .ob-panel { background: linear-gradient(155deg, #0f1f33 0%, #161b3a 48%, #221a3a 100%); }
+  body.bg-dark .ob-modal.s2 .ob-panel { background: linear-gradient(155deg, #111b3a 0%, #23183a 50%, #2a1b2c 100%); }
+  body.bg-dark .ob-modal.s3 .ob-panel { background: linear-gradient(155deg, #0d2320 0%, #111d38 50%, #1a183a 100%); }
+
+  @media (min-width: 460px) {
+    .ob-modal { padding: 16px; }
+    .ob-panel {
+      height: min(100dvh - 32px, 860px);
+      border-radius: 34px;
+      box-shadow: 0 28px 70px rgba(2,6,23,0.5);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    body.bg-dark .ob-panel { border-color: rgba(255,255,255,0.12); }
+  }
+  @media (max-width: 350px) {
+    .ob-hero { padding: 2px 14px 6px; }
+    .ob-hero h2 { font-size: 20px; }
+    .ob-cards { padding: 4px 14px 8px; }
+    .ob-card { padding: 10px 11px; gap: 10px; }
+    .ob-card p { font-size: 11.2px; }
+    .ob-bottom { padding-left: 14px; padding-right: 14px; }
+    .ob-mini-card { width: 200px; }
+    .ob-mini-dock { padding: 6px 8px; font-size: 10px; }
+    .ob-mini-item { padding: 4px 4px; gap: 3px; }
+    .ob-mini-save { padding: 5px 9px; font-size: 9.5px; }
+    .ob-share-wrap { gap: 8px; }
+    .ob-poster { width: 60px; height: 84px; }
+    .ob-poster-title { font-size: 7px; }
+    .ob-chip { font-size: 10px; padding: 5px 8px; }
+  }
 </style>
 </head>
 <body>
@@ -1293,9 +1640,14 @@
 <div class="wrap" id="wrap">
   <header class="topbar">
     <div class="brand">오늘, 한 쪽</div>
-    <div class="seg" role="tablist" aria-label="화면 전환">
-      <button type="button" class="seg-btn active" id="tabWrite" role="tab" aria-selected="true" onclick="switchTab('write')">쓰기</button>
-      <button type="button" class="seg-btn" id="tabShelf" role="tab" aria-selected="false" onclick="switchTab('shelf')">서재 <span id="shelfCount">0</span></button>
+    <div class="top-actions">
+      <div class="seg" role="tablist" aria-label="화면 전환">
+        <button type="button" class="seg-btn active" id="tabWrite" role="tab" aria-selected="true" onclick="switchTab('write')">쓰기</button>
+        <button type="button" class="seg-btn" id="tabShelf" role="tab" aria-selected="false" onclick="switchTab('shelf')">서재 <span id="shelfCount">0</span></button>
+      </div>
+      <button type="button" class="help-btn" id="btnHelp" onclick="openOnboarding()" aria-label="사용법 다시 보기">
+        <span class="help-ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+      </button>
     </div>
   </header>
 
@@ -1437,6 +1789,163 @@
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 첫 실행 사용법 온보딩 (3장) -->
+<div class="ob-modal" id="obModal" hidden>
+  <div class="ob-panel" id="obPanel" role="dialog" aria-modal="true" aria-label="오늘, 한 쪽 사용법" tabindex="-1">
+    <div class="ob-topbar">
+      <span class="ob-brand">오늘, 한 쪽</span>
+      <button type="button" class="ob-skip" id="obSkip" onclick="closeOnboarding()"><span class="ob-skip-pill">건너뛰기</span></button>
+    </div>
+    <div class="ob-viewport" id="obViewport">
+      <div class="ob-track" id="obTrack">
+        <section class="ob-slide" aria-label="1단계 바로 쓰기">
+          <div class="ob-hero">
+            <div class="ob-step"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>STEP 01 · 바로 쓰기</div>
+            <h2>카드를 눌러<br>바로 써 보세요</h2>
+            <div class="ob-preview">
+              <div class="ob-mini-card">
+                <div class="ob-mini-glass">
+                  <div class="ob-mini-meta">
+                    <span>DAY 01 · 12. 21.</span>
+                    <span class="ob-mini-mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>말로 쓰기</span>
+                  </div>
+                  <div class="ob-mini-title">겨울 밤 따뜻한 차</div>
+                  <div class="ob-mini-lines"><div class="ob-mini-line"></div><div class="ob-mini-line short"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ob-cards">
+            <div class="ob-card">
+              <div class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
+              <div class="ob-card-text">
+                <h3>터치 한 번으로 즉시 편집</h3>
+                <p>따로 입력 칸을 찾지 말고 포스터 위의 제목·본문·서명을 눌러 바로 고쳐 보세요.</p>
+              </div>
+            </div>
+            <div class="ob-card">
+              <div class="ob-ic blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></div>
+              <div class="ob-card-text">
+                <h3>쓰기 귀찮을 땐 말로 쓰기</h3>
+                <p>마이크 버튼을 누르고 편하게 말하면 들린 내용이 본문에 바로 채워집니다.</p>
+              </div>
+            </div>
+            <div class="ob-card">
+              <div class="ob-ic teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <div class="ob-card-text">
+                <h3>내 폰에만 안전하게 저장</h3>
+                <p>로그인이나 서버 전송 없이 내가 쓴 글과 서재가 내 기기에만 보관됩니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ob-slide" aria-label="2단계 분위기 고르기">
+          <div class="ob-hero">
+            <div class="ob-step"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>STEP 02 · 분위기 고르기</div>
+            <h2>색감과 사진, 음악은<br>아래 바에서 골라요</h2>
+            <div class="ob-preview">
+              <div class="ob-dock-wrap">
+                <div class="ob-swatches">
+                  <span class="ob-sw" style="background:linear-gradient(135deg,#2dd4bf,#3b82f6)"></span>
+                  <span class="ob-sw" style="background:linear-gradient(135deg,#6366f1,#ec4899)"></span>
+                  <span class="ob-sw" style="background:linear-gradient(135deg,#f97316,#fb7185)"></span>
+                  <span class="ob-sw" style="background:linear-gradient(135deg,#84cc16,#10b981)"></span>
+                  <span class="ob-sw" style="background:linear-gradient(135deg,#e11d48,#7c3aed)"></span>
+                </div>
+                <div class="ob-mini-dock">
+                  <span class="ob-mini-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>색감</span>
+                  <span class="ob-mini-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>사진</span>
+                  <span class="ob-mini-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>음악</span>
+                  <span class="ob-mini-save">공유/저장</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ob-cards">
+            <div class="ob-card">
+              <div class="ob-ic violet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div>
+              <div class="ob-card-text">
+                <h3>트렌드 컬러 8종 · 다크 모드</h3>
+                <p>카드 색감은 물론 화면 전체 배경도 크림·오로라·미드나잇으로 바꿀 수 있어요.</p>
+              </div>
+            </div>
+            <div class="ob-card">
+              <div class="ob-ic blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
+              <div class="ob-card-text">
+                <h3>감성 사진 18장 · 내 AI로 분위기 연출</h3>
+                <p>준비된 18장·내 사진은 물론, AI 사진 프롬프트를 복사해 내 AI 도구로 그날그날 분위기에 맞는 새 사진도 넣을 수 있어요.</p>
+              </div>
+            </div>
+            <div class="ob-card">
+              <div class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+              <div class="ob-card-text">
+                <h3>5가지 분위기 30곡 BGM</h3>
+                <p>비·밤, 카페·재즈 등 30곡의 1분 연주곡을 틀거나 내 음악을 올려 함께 들어요.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ob-slide" aria-label="3단계 간직하고 나누기">
+          <div class="ob-hero">
+            <div class="ob-step"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>STEP 03 · 간직하고 나누기</div>
+            <h2>책 한 쪽으로<br>남기고 바로 나눠요</h2>
+            <div class="ob-preview">
+              <div class="ob-share-wrap">
+                <div class="ob-poster">
+                  <div class="ob-poster-in">
+                    <div class="ob-poster-img"></div>
+                    <div class="ob-poster-title">겨울 밤 한잔</div>
+                    <div class="ob-mini-line"></div>
+                    <div class="ob-poster-foot"><span>p.01</span><span>— 한쪽</span></div>
+                  </div>
+                </div>
+                <div class="ob-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+                <div class="ob-actions">
+                  <div class="ob-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>PNG 이미지 저장</div>
+                  <div class="ob-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>카톡 · 인스타 공유</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ob-cards">
+            <div class="ob-card">
+              <div class="ob-ic teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></div>
+              <div class="ob-card-text">
+                <h3>2배 고해상도 포스터 저장</h3>
+                <p>우측 아래 저장 버튼을 누르면 선명한 책 한 쪽 이미지가 폰에 바로 저장돼요.</p>
+              </div>
+            </div>
+            <div class="ob-card">
+              <div class="ob-ic blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg></div>
+              <div class="ob-card-text">
+                <h3>SNS에 올려 오늘의 분위기 나누기</h3>
+                <p>저장한 포스터 이미지를 인스타그램·카카오톡 등 SNS에 바로 올려 그날의 기분과 분위기를 나눌 수 있어요.</p>
+              </div>
+            </div>
+            <div class="ob-card">
+              <div class="ob-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+              <div class="ob-card-text">
+                <h3>서재에 차곡차곡 보관</h3>
+                <p>상단 서재 탭에서 지난 기록을 다시 불러오거나 언제든 사용법(?)을 다시 봅니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="ob-bottom">
+      <div class="ob-dots" id="obDots" aria-hidden="true"><span class="ob-dot on"></span><span class="ob-dot"></span><span class="ob-dot"></span></div>
+      <button type="button" class="ob-check" id="obCheck" role="checkbox" aria-checked="false" onclick="toggleOnboardingHide()">
+        <span class="ob-chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>다음부터 다시 보지 않기</span>
+      </button>
+      <button type="button" class="ob-cta" id="obCta" onclick="onboardingNext()">다음 (1/3) <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
 
 <script>
 const STORAGE_KEY = "one_page_today_items_v1";
@@ -2623,6 +3132,123 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
+/* ── 첫 실행 사용법 온보딩 ──────────────── */
+const ONBOARD_KEY = "one_page_today_hide_onboarding_v1";
+const OB_TOTAL = 3;
+const OB_NEXT_SVG = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+let obIndex = 0;
+let obHideChecked = false;
+let obDrag = null;
+let obCloseTimer = null;
+
+function onboardingHidden() {
+  try { return localStorage.getItem(ONBOARD_KEY) === "1"; } catch (e) { return false; }
+}
+function onboardingOpen() {
+  const m = $("obModal");
+  return !!m && !m.hidden && m.classList.contains("open");
+}
+function syncOnboardingCheck() {
+  const c = $("obCheck");
+  if (c) c.setAttribute("aria-checked", obHideChecked ? "true" : "false");
+}
+function toggleOnboardingHide() {
+  obHideChecked = !obHideChecked;
+  syncOnboardingCheck();
+}
+function obSetSlide(i, animate) {
+  const modal = $("obModal");
+  const track = $("obTrack");
+  if (!modal || !track) return;
+  obIndex = Math.max(0, Math.min(OB_TOTAL - 1, i));
+  if (animate === false) track.style.transition = "none";
+  track.style.transform = "translateX(" + (-obIndex * 100) + "%)";
+  if (animate === false) {
+    void track.offsetWidth;
+    track.style.transition = "";
+  }
+  modal.classList.remove("s1", "s2", "s3");
+  modal.classList.add("s" + (obIndex + 1));
+  document.querySelectorAll("#obDots .ob-dot").forEach((d, k) => d.classList.toggle("on", k === obIndex));
+  const cta = $("obCta");
+  if (cta) cta.innerHTML = obIndex === OB_TOTAL - 1 ? "오늘, 한 쪽 시작하기" : ("다음 (" + (obIndex + 1) + "/" + OB_TOTAL + ") " + OB_NEXT_SVG);
+  document.querySelectorAll("#obTrack .ob-slide").forEach((s, k) => {
+    s.setAttribute("aria-hidden", k === obIndex ? "false" : "true");
+    if (k === obIndex) s.scrollTop = 0;
+  });
+}
+function openOnboarding() {
+  const m = $("obModal");
+  if (!m) return;
+  if (obCloseTimer) { clearTimeout(obCloseTimer); obCloseTimer = null; }
+  obHideChecked = onboardingHidden();
+  syncOnboardingCheck();
+  m.hidden = false;
+  obSetSlide(0, false);
+  document.body.classList.add("ob-open");
+  requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add("open")));
+  const panel = $("obPanel");
+  if (panel) { try { panel.focus({ preventScroll: true }); } catch (e) {} }
+}
+function closeOnboarding() {
+  const m = $("obModal");
+  if (!m || m.hidden) return;
+  try {
+    if (obHideChecked) localStorage.setItem(ONBOARD_KEY, "1");
+    else localStorage.removeItem(ONBOARD_KEY);
+  } catch (e) {}
+  m.classList.remove("open");
+  document.body.classList.remove("ob-open");
+  if (obCloseTimer) clearTimeout(obCloseTimer);
+  obCloseTimer = setTimeout(() => {
+    obCloseTimer = null;
+    if (!m.classList.contains("open")) m.hidden = true;
+  }, 240);
+}
+function maybeOpenOnboarding() {
+  if (!onboardingHidden()) openOnboarding();
+}
+function onboardingNext() {
+  if (obIndex >= OB_TOTAL - 1) { closeOnboarding(); return; }
+  obSetSlide(obIndex + 1, true);
+}
+function obPointerDown(e) {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  const vp = $("obViewport");
+  if (!vp) return;
+  obDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, active: false, w: vp.clientWidth || 390 };
+}
+function obPointerMove(e) {
+  if (!obDrag || e.pointerId !== obDrag.id) return;
+  const dx = e.clientX - obDrag.x;
+  const dy = e.clientY - obDrag.y;
+  if (!obDrag.active) {
+    if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { obDrag = null; return; }
+    if (Math.abs(dx) < 8) return;
+    obDrag.active = true;
+    $("obTrack").style.transition = "none";
+    try { $("obViewport").setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  if (e.cancelable) e.preventDefault();
+  obDrag.dx = dx;
+  let eff = dx;
+  if ((obIndex === 0 && dx > 0) || (obIndex === OB_TOTAL - 1 && dx < 0)) eff = dx * 0.32;
+  $("obTrack").style.transform = "translateX(calc(" + (-obIndex * 100) + "% + " + eff + "px))";
+}
+function obPointerEnd(e) {
+  if (!obDrag || e.pointerId !== obDrag.id) return;
+  const d = obDrag;
+  obDrag = null;
+  if (!d.active) return;
+  $("obTrack").style.transition = "";
+  if (e.type === "pointercancel") { obSetSlide(obIndex, true); return; }
+  const threshold = Math.min(80, d.w * 0.18);
+  let target = obIndex;
+  if (d.dx <= -threshold) target = obIndex + 1;
+  else if (d.dx >= threshold) target = obIndex - 1;
+  obSetSlide(target, true);
+}
+
 /* ── 시작 ────────────────────────────────── */
 function copyPhotoPrompt() {
   const title = $("inTitle").value.trim() || "오늘의 하루";
@@ -2698,6 +3324,15 @@ function init() {
   loadState();
   renderTracks();
   updateAudioUI();
+  maybeOpenOnboarding();
+
+  const obVp = $("obViewport");
+  if (obVp) {
+    obVp.addEventListener("pointerdown", obPointerDown);
+    obVp.addEventListener("pointermove", obPointerMove);
+    obVp.addEventListener("pointerup", obPointerEnd);
+    obVp.addEventListener("pointercancel", obPointerEnd);
+  }
 
   $("inTitle").addEventListener("keydown", e => {
     if (e.key === "Enter") { e.preventDefault(); $("inBody").focus(); }
@@ -2709,6 +3344,12 @@ function init() {
     if (e.key === "Enter") { e.preventDefault(); $("inAuthor").blur(); }
   });
   document.addEventListener("keydown", e => {
+    if (onboardingOpen()) {
+      if (e.key === "Escape") closeOnboarding();
+      else if (e.key === "ArrowRight") obSetSlide(obIndex + 1, true);
+      else if (e.key === "ArrowLeft") obSetSlide(obIndex - 1, true);
+      return;
+    }
     if (e.key === "Escape" && activeSheet) closeSheet();
   });
   window.addEventListener("resize", () => {
